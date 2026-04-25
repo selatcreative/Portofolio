@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sekala Bagaskara | Jasa Tulis & Coding Gift</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #070714;
+            color: #ededf2;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Grain texture halus */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navbar lebih halus */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 7, 20, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 180, 70, 0.15);
+            padding: 0.9rem 0;
+            transition: all 0.4s ease;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffb84d, #ff7e5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #e0e0f0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.25s ease;
+        }
+        .nav-links a:hover {
+            color: #ffb84d;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #ffb84d;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 1.5rem;
+            padding: 5rem 1rem 4rem;
+        }
+        .hero h1 {
+            font-size: 4.8rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffc36b, #ff8a6f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+        .typewriter-container {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #ffd9a5;
+            min-height: 3rem;
+            letter-spacing: -0.2px;
+        }
+        .hero .tagline {
+            font-size: 1.1rem;
+            max-width: 550px;
+            color: #b7b7dd;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.25s forwards;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.45s forwards;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.4, 1);
+            backdrop-filter: blur(4px);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ffb84d, #ff7e5e);
+            color: #0a0a1a;
+            box-shadow: 0 4px 14px rgba(255, 126, 94, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 126, 94, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 184, 77, 0.4);
+            color: #ffc36b;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 184, 77, 0.1);
+            transform: translateY(-3px);
+            border-color: #ffb84d;
+        }
+
+        /* Section titles */
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 650;
+            margin-bottom: 3rem;
+        }
+        .section-title span {
+            background: linear-gradient(135deg, #ffc36b, #ff8a6f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffb84d, #ff7e5e);
+            margin: 0.8rem auto 0;
+            border-radius: 4px;
+        }
+
+        /* Service Cards lebih premium */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        .service-card {
+            background: rgba(20, 20, 45, 0.45);
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 2rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.4, 1);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 184, 77, 0.4);
+            background: rgba(25, 25, 55, 0.6);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+        }
+        .service-icon {
+            font-size: 2.8rem;
+            color: #ffb84d;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .price strike {
+            color: #9a9ac0;
+            font-size: 0.9rem;
+        }
+        .promo-deadline {
+            font-size: 0.7rem;
+            background: rgba(255, 184, 77, 0.2);
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            margin-top: 0.5rem;
+            color: #ffd9a5;
+            letter-spacing: 0.3px;
+        }
+        .btn-order {
+            background: rgba(255, 184, 77, 0.12);
+            border: 1px solid rgba(255, 184, 77, 0.4);
+            padding: 0.45rem 1.2rem;
+            border-radius: 40px;
+            color: #ffc36b;
+            font-weight: 500;
+            transition: 0.25s;
+            display: inline-block;
+            margin-top: 1rem;
+            text-decoration: none;
+        }
+        .btn-order:hover {
+            background: #ffb84d;
+            color: #0a0a1a;
+            border-color: #ffb84d;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 184, 77, 0.2);
+            padding: 0.6rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s;
+            color: #d0d0ea;
+            font-size: 0.9rem;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: linear-gradient(135deg, #ffb84d, #ff7e5e);
+            color: #0a0a1a;
+            border-color: transparent;
+        }
+        .tab-content {
+            display: none;
+            background: rgba(12, 12, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 2rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .tab-content.active-tab {
+            display: block;
+            animation: fadeUp 0.5s ease;
+        }
+
+        /* Coding Gift spesifik: gambar lebih kecil + list detail */
+        .coding-spec {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        .coding-thumb {
+            flex: 0 0 220px;
+        }
+        .coding-thumb img {
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .coding-thumb img:hover {
+            transform: scale(1.02);
+        }
+        .coding-details {
+            flex: 2;
+        }
+        .coding-details ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .coding-details li {
+            margin: 0.65rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .coding-details i {
+            color: #ffb84d;
+            width: 1.5rem;
+        }
+
+        /* Prestasi */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .achievement-item {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #ffb84d;
+            padding: 1.4rem;
+            border-radius: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* FAQ lebih rapi */
+        .faq-item {
+            background: rgba(20, 20, 45, 0.5);
+            margin-bottom: 1rem;
+            border-radius: 28px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .faq-question {
+            padding: 1.2rem 1.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            padding: 0 1.6rem 1.2rem 1.6rem;
+            display: none;
+            line-height: 1.55;
+            color: #c0c0e0;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Social cards */
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .social-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 60px;
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.25s;
+            text-decoration: none;
+            color: #e0e0f0;
+            font-weight: 500;
+            border: 1px solid rgba(255, 184, 77, 0.2);
+        }
+        .social-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 184, 77, 0.1);
+            border-color: #ffb84d;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: #8f8fb0;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1100px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(5,5,20,0.96);
+                backdrop-filter: blur(24px);
+                flex-direction: column;
+                padding-top: 2rem;
+                transition: 0.35s;
+                gap: 2rem;
+                border-right: 1px solid #ffb84d;
+            }
+            .nav-links.active { left: 0; }
+            .hero h1 { font-size: 2.6rem; }
+            .typewriter-container { font-size: 1.1rem; }
+            .section-title { font-size: 1.9rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .coding-spec { flex-direction: column; text-align: center; }
+            .coding-thumb { max-width: 200px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+<div id="particles-js"></div>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">Sekala Bagaskara</div>
+        <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#samples">Contoh Karya</a></li>
+            <li><a href="#achievements">Prestasi</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    <section id="home" class="hero">
+        <h1>Sekala Bagaskara</h1>
+        <div class="typewriter-container" id="typewriter"></div>
+        <div class="tagline">Jasa Cerpen | Puisi | Transkrip | Coding Gift — original, berintegritas, dan penuh rasa.</div>
+        <div class="hero-buttons">
+            <a href="https://wa.me/62882000181923?text=Halo%20Sekala%2C%20saya%20mau%20order%20jasa" target="_blank" class="btn-primary"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+            <a href="#services" class="btn-secondary"><i class="fas fa-arrow-down"></i> Lihat Layanan</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title"><span>✦ Layanan Profesional ✦</span></h2>
+        <div class="services-grid">
+            <div class="service-card"><i class="fas fa-feather-alt service-icon"></i><h3>Cerpen</h3><p>Cerita pendek original, tema bebas.</p><div class="price"><strike>Rp15.000</strike> <strong>Rp5.000 - Rp10.000</strong></div><div class="promo-deadline">💰 Promo berlaku hingga 18 Mei 2026</div><a href="https://wa.me/62882000181923?text=ORDER%20CERPEN%20-%20Saya%20mau%20pesan%20cerpen" target="_blank" class="btn-order">Order via WA</a></div>
+            <div class="service-card"><i class="fas fa-pen-fancy service-icon"></i><h3>Puisi</h3><p>Puisi personal 4-8 bait, dari hati.</p><div class="price"><strike>Rp10.000</strike> <strong>Rp2.000 - Rp8.000</strong></div><div class="promo-deadline">💰 Promo berlaku hingga 18 Mei 2026</div><a href="https://wa.me/62882000181923?text=PO%20PUISI%20-%20Saya%20mau%20pesan%20puisi" target="_blank" class="btn-order">Order via WA</a></div>
+            <div class="service-card"><i class="fas fa-file-alt service-icon"></i><h3>Transkrip</h3><p>Audio/video ke teks rapi, cepat.</p><div class="price"><strike>Rp20.000</strike> <strong>Rp10.000 - Rp20.000</strong></div><div class="promo-deadline">💰 Promo berlaku hingga 18 Mei 2026</div><a href="https://wa.me/62882000181923?text=TRANSKRIP%20-%20Saya%20mau%20transkrip%20audio" target="_blank" class="btn-order">Order via WA</a></div>
+            <div class="service-card"><i class="fas fa-code service-icon"></i><h3>Coding Gift</h3><p>Album kenangan website interaktif.</p><div class="price"><strike>Rp25.000</strike> <strong>Rp5.000 - Rp15.000</strong></div><div class="promo-deadline">💰 Promo berlaku hingga 18 Mei 2026</div><a href="https://wa.me/62882000181923?text=CODING%20GIFT%20-%20Saya%20mau%20beli%20album%20kenangan" target="_blank" class="btn-order">Order via WA</a></div>
+        </div>
+    </section>
+
+    <section id="samples">
+        <h2 class="section-title"><span>📖 Contoh Karya Terbaik</span></h2>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="cerpen">Cerpen</button>
+            <button class="tab-btn" data-tab="puisi">Puisi</button>
+            <button class="tab-btn" data-tab="transkrip">Transkrip</button>
+            <button class="tab-btn" data-tab="codinggift">Coding Gift</button>
+        </div>
+        <div id="cerpen" class="tab-content active-tab"><div class="sample-text"><h3>🌙 Cuplikan Cerpen: "Amplop"</h3><p>Ia mengeluarkan sebuah amplop dari laci. “Ini untuk bantuan biaya hidup ibumu. Kecelakaan mobil ayahmu sangat tragis. Sayang sekali kalau sejarah berulang.”</p>
+
+<p>Aku menatap amplop itu. Bukan uang, tapi ancaman. Mereka tahu jika kasus dibuka, ibuku bisa terseret meski ia tak pernah menikmati satu rupiah pun. Pamanku akan menjadi kambing hitam yang sempurna... Aku ingat surat ibuku. Tapi bukankah diam berarti mengkhianati ayah?</p><p><em>— Karya asli Sekala Bagaskara</em></p></div></div>
+        <div id="puisi" class="tab-content"><div class="sample-text"><h3>🌧️ Tamu yang Tak Diundang</h3><p>Langit menggulung kelabu<br>Dia datang tanpa ketukan<br>Membasuh debu di jalan setapak<br>Membisikkan nama pada dedaunan</p><p>Jendela menyimpan jejak basah<br>Burung-burung menghilang ke dalam sarang<br>Aku hanya terdiam di ambang pintu<br>Mengingat suara yang dulu selalu pulang</p><p>Dia tak pernah berteriak<br>Tapi mampu meruntuhkan angkuhnya kota<br>Dia tak punya mata<br>Tapi melihat semua yang aku pendam</p><p>Sampai akhirnya dia pergi perlahan<br>Meninggalkan bumi yang lebih jernih<br>Dan hatiku yang basah<br>Tanpa pernah menyebut namanya.</p><p><em>— Puisi orisinal, tema hujan tanpa kata "hujan"</em></p></div></div>
+        <div id="transkrip" class="tab-content"><div class="sample-text"><h3>🎙️ Cuplikan Transkrip Wawancara</h3><p><strong>Tirta Mandira Hudhi:</strong> Lebih ke budaya, karena papa mama selalu mem-brainwash: selalu yang terbaik karena dengan menjadi yang terbaik kamu akan dihargai.</p><p><strong>Gita Wirjawan:</strong> Lebih ayah atau ibu?</p><p><strong>Tirta Mandira Hudhi:</strong> Kalau akademik ayah. Ibu lebih santai, “Ya wis rapopo to.” Tapi bapak saya: “Kamu kalau nggak jadi yang terbaik, kamu rugi buat dirimu sendiri. Kamu punya otak, manfaatkan. Anakku Cuma satu, kamu harus yang terbaik.” Minimal kalau tidak terbaik di akademis, terbaik di hal lain.</p><p><em>— Hasil transkrip profesional, rapi, dan sesuai narasumber.</em></p></div></div>
+        <div id="codinggift" class="tab-content">
+            <div class="coding-spec">
+                <div class="coding-thumb"><img src="https://picsum.photos/id/20/280/180" alt="Coding Gift Preview"></div>
+                <div class="coding-details"><h3>🎁 Album Kenangan Digital Interaktif</h3><p>Website spesial berisi foto, video, musik, dan pesan pribadi. Dengan editor canggih, semua bisa diubah sendiri!</p><ul><li><i class="fas fa-check-circle"></i> Upload foto/video kenangan</li><li><i class="fas fa-music"></i> Ganti musik latar (MP3 favorit)</li><li><i class="fas fa-scroll"></i> Animasi scroll & partikel berkilau</li><li><i class="fas fa-download"></i> Download sebagai file HTML, kirim via WA</li></ul><p><strong>✨ Paket 1 (Rp5.000)</strong> : File editor mandiri (sekali generate)<br><strong>✨ Paket 2 (Rp15.000)</strong> : Kami buatkan sesuai kiriman kamu</p><a href="https://wa.me/62882000181923?text=Saya%20tertarik%20Coding%20Gift%20Album%20Kenangan" class="btn-order" style="margin-top:0.5rem;"><i class="fab fa-whatsapp"></i> Pesan Coding Gift</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <h2 class="section-title"><span>🏆 Barisan Prestasi</span></h2>
+        <div class="achievement-grid">
+            <div class="achievement-item"><i class="fas fa-trophy"></i> <strong>Penulis terbaik</strong> – Festival Penulis 1 Dwisastra Publisher (Puisi, 2025)</div>
+            <div class="achievement-item"><i class="fas fa-book-open"></i> <strong>Penulis terpilih</strong> – "Sebelum Benar-Benar Pulang", Medium Kata batch 23 (Cerpen, 2026)</div>
+            <div class="achievement-item"><i class="fas fa-medal"></i> <strong>Selected author</strong> – National Writing Competition batch 5, Karts Literate Indonesia (Puisi, 2026)</div>
+            <div class="achievement-item"><i class="fas fa-feather"></i> <strong>Kontributor</strong> – OSN 3.4 Olimpiade Sastra (Puisi, 2026)</div>
+        </div>
+        <p style="text-align: center; margin-top: 1.8rem; font-size: 0.8rem; opacity:0.6;">※ Sertifikat atas nama asli, dapat diverifikasi secara privat.</p>
+    </section>
+
+    <section id="faq">
+        <h2 class="section-title"><span>❔ Pertanyaan Umum</span></h2>
+        <div class="faq-list">
+            <div class="faq-item"><div class="faq-question">Apakah karya saya akan dipublikasikan ulang? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Tidak. Semua cerpen, puisi, dan transkrip bersifat privat. Saya tidak akan mempublikasikan tanpa izin Anda.</div></div>
+            <div class="faq-item"><div class="faq-question">Bagaimana jika audio transkrip kurang jelas? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Saya akan informasikan terlebih dahulu, harga bisa disesuaikan. Revisi gratis untuk kesalahan transkrip.</div></div>
+            <div class="faq-item"><div class="faq-question">Apakah Coding Gift bisa dibuka di HP? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Ya, file HTML kompatibel dengan Chrome, Safari, dan browser modern di HP maupun laptop, tanpa internet setelah diunduh.</div></div>
+            <div class="faq-item"><div class="faq-question">Metode pembayaran? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Via DANA (nomor akan diberikan saat order)</div></div>
+            <div class="faq-item"><div class="faq-question">Berapa lama respon? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Biasanya 1-12 jam. Saya akan memberi tahu jika sedang sibuk.</div></div>
+            <div class="faq-item"><div class="faq-question">Apakah menerima tema berat/sensitif? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Tema personal boleh, namun tidak menerima pornografi atau SARA.</div></div>
+            <div class="faq-item"><div class="faq-question">Bisa minta contoh karya dulu? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Tentu, saya bisa kirim 1 puisi pendek gratis atau cuplikan cerpen.</div></div>
+            <div class="faq-item"><div class="faq-question">Apa yang terjadi jika tidak puas dengan transkrip? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Revisi gratis 2x.</div></div>
+            <div class="faq-item"><div class="faq-question">Apakah editor Coding Gift bisa dipakai berkali-kali? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Paket 1 hanya sekali generate album (tombol download akan mengunci editor). Paket 2 langsung jadi, tanpa editor.</div></div>
+            <div class="faq-item"><div class="faq-question">Apakah portofolio ini dikelola oleh penulis asli? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Ya, Sekala Bagaskara adalah nama pena penulis yang telah meraih berbagai penghargaan. Karya sepenuhnya orisinal.</div></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title"><span>📱 Hubungi Saya</span></h2>
+        <div class="social-grid">
+            <a href="https://wa.me/62882000181923" target="_blank" class="social-card"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="https://www.instagram.com/studio.sekala" target="_blank" class="social-card"><i class="fab fa-instagram"></i> @studio.sekala</a>
+            <a href="https://www.instagram.com/sekala.day" target="_blank" class="social-card"><i class="fab fa-instagram"></i> @sekala.day</a>
+            <a href="https://www.facebook.com/share/1CX4UyVeLN/" target="_blank" class="social-card"><i class="fab fa-facebook"></i> Sekala Kall</a>
+            <a href="mailto:aboutsekala@gmail.com" class="social-card"><i class="fas fa-envelope"></i> aboutsekala@gmail.com</a>
+        </div>
+        <div style="text-align:center; margin-top:1rem;"><i class="fas fa-clock"></i> Fast response: 1–12 jam | Siap membantu karya terbaik kamu.</div>
+    </section>
+</main>
+<footer>© 2026 Sekala Bagaskara — Jasa Tulis & Coding Gift. Karya orisinal, penuh integritas.</footer>
+
+<script>
+    particlesJS("particles-js", {
+        "particles": { "number": { "value": 60 }, "color": { "value": "#ffb84d" }, "shape": { "type": "circle" }, "opacity": { "value": 0.3 }, "size": { "value": 2.5 }, "line_linked": { "enable": true, "distance": 140, "color": "#ffb84d", "opacity": 0.15 }, "move": { "enable": true, "speed": 1.5 } },
+        "interactivity": { "events": { "onhover": { "enable": true, "mode": "repulse" } } }
+    });
+
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+    document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('active')));
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-tab');
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            tabContents.forEach(c => c.classList.remove('active-tab'));
+            document.getElementById(id).classList.add('active-tab');
+        });
+    });
+
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', () => item.classList.toggle('active'));
+    });
+
+    const typeTexts = ["Jasa Cerpen & Puisi Berkualitas", "Transkrip Audio Cepat Akurat", "Coding Gift Album Kenangan", "Karya Orisinal Penuh Integritas"];
+    let idx = 0, ch = 0;
+    const typeEl = document.getElementById('typewriter');
+    function typeWriter() {
+        if (ch < typeTexts[idx].length) {
+            typeEl.innerHTML += typeTexts[idx].charAt(ch);
+            ch++;
+            setTimeout(typeWriter, 70);
+        } else {
+            setTimeout(() => {
+                const del = setInterval(() => {
+                    if (ch > 0) {
+                        typeEl.innerHTML = typeTexts[idx].substring(0, ch - 1);
+                        ch--;
+                    } else {
+                        clearInterval(del);
+                        idx = (idx + 1) % typeTexts.length;
+                        typeWriter();
+                    }
+                }, 45);
+            }, 2000);
+        }
+    }
+    typeWriter();
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.service-card, .achievement-item, .social-card, .faq-item').forEach(el => {
+        gsap.from(el, { scrollTrigger: { trigger: el, start: "top 85%" }, opacity: 0, y: 40, duration: 0.8, ease: "power3.out" });
+    });
+</script>
+</body>
+</html>
